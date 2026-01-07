@@ -1,0 +1,62 @@
+package com.Mobile.Dao;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import com.Mobile.Entity.MobileEntity;
+import com.Mobile.Repository.MobileRepository;
+
+@Repository
+public class MobileDao {
+	@Autowired
+	MobileRepository mr;
+	public String postAll(List <MobileEntity>a) {
+		mr.saveAll(a);
+		return "Saved Successfully";
+	}
+	public List<MobileEntity> getAll() {
+	return mr.findAll();		
+	}
+	public MobileEntity getById(Integer a) {
+		return mr.findById(a).orElse(null);
+	}
+	public MobileEntity getById1(@RequestParam Integer a) {
+		return mr.findById(a).orElse(null);		
+		}
+	public String update(MobileEntity m, Integer a) {
+		MobileEntity x=mr.findById(a).get();
+		x.setBrand(m.getBrand());
+		x.setPrice(m.getPrice());
+		x.setColor(m.getColor());
+		x.setWarranty(m.getWarranty());
+		x.setSize(m.getSize());
+		mr.save(x);
+		return "Updated Successfully";		
+		}
+	public String updateName(String m, Integer a) {
+		MobileEntity x=mr.findById(a).get();
+		x.setBrand(m);
+		mr.save(x);
+		return "Updated Successfully";		
+		}
+	public String patchBrand(String m, Integer a) {
+		MobileEntity x=mr.findById(a).get();
+		x.setBrand(m);
+		mr.save(x);
+		return "Updated Successfully";		
+		}
+	public String deleteId( Integer a) {
+		mr.deleteById(a);
+		return "Deleted Successfully";
+	}
+	public String deleteObj( Integer a) {
+		MobileEntity x=mr.findById(a).get();
+		mr.delete(x);
+		return "Deleted Successfully";
+	}
+}

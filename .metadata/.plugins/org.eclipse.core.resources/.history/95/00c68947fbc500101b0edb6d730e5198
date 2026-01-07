@@ -1,0 +1,144 @@
+package com.Mobile.Service;
+
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.Mobile.Dao.MobileDao;
+import com.Mobile.Entity.MobileEntity;
+import com.Mobile.globalExceptionHandler.NameNotFoundException;
+import com.Mobile.globalExceptionHandler.PriceNotFoundException;
+
+@Service
+public class MobileService {
+@Autowired
+MobileDao md;
+public String postAll(List<MobileEntity>a) {
+	return md.postAll(a);
+}
+public List<MobileEntity> getAll() {
+return md.getAll();		
+}
+public MobileEntity getById(Integer a) {
+	return md.getById(a);
+}
+public MobileEntity getById1(Integer a) {
+	return md.getById(a);		
+	}
+public String update(MobileEntity m, Integer a) {
+	return md.update(m,a);		
+	}
+public String updateName(String m, Integer a) {
+	return md.updateName(m,a);		
+	}
+public String patchBrand(String m, Integer a) {
+	return md.patchBrand(m,a);		
+	}
+public String deleteId(Integer a) {
+	 return md.deleteId(a);
+}
+public String deleteObj(Integer a) {
+	 return md.deleteId(a);
+}
+public String deleteall() {
+	 return md.deleteall();
+}
+public Integer getMax() {
+	List<MobileEntity>x=md.getAll();
+	return x.stream().map(y->y.getPrice()).max(Comparable::compareTo).get();
+	}
+public MobileEntity getMaximum() {
+	List<MobileEntity>x=md.getAll();
+	return x.stream().max(Comparator.comparing(MobileEntity::getPrice)).get();
+	}
+public MobileEntity getMaximum2() {
+	List<MobileEntity>x=md.getAll();
+	return x.stream().sorted(Comparator.comparing(MobileEntity::getPrice).reversed()).skip(1).findFirst().get();
+	}
+public Map<String,Long> brandCount() {
+	List<MobileEntity>x=md.getAll();
+	return x.stream().collect(Collectors.groupingBy(y->y.getBrand(),Collectors.counting()));
+	}
+public List<MobileEntity> getAllinAsc() {
+	List<MobileEntity>x=md.getAll();
+	return x.stream().sorted(Comparator.comparing(MobileEntity::getBrand)).collect(Collectors.toList());
+}
+public MobileEntity getMinimum() {
+	
+	List<MobileEntity>x=md.getAll();
+	return x.stream().sorted(Comparator.comparing(MobileEntity::getPrice)).skip(2).findFirst().get();
+	}
+public List<MobileEntity> getMaxList2() {
+	List<MobileEntity>x=md.getAll();
+	Integer a=x.stream().map(y->y.getPrice()).sorted(Comparator.reverseOrder()).distinct().skip(1).findFirst().get();
+		
+	return x.stream().filter(y->y.getPrice()==a).collect(Collectors.toList());
+	}
+public Integer getMax1() {
+	return md.getMax1();
+
+}
+public List<MobileEntity> getMaxAll1() {
+	return md.getMaxAll1();
+
+}
+public List<MobileEntity> getRealmi() {
+	return md.getRealmi();
+}
+public List<MobileEntity> getMid() {
+	return md.getMid();
+}
+public List<MobileEntity> getBrand(String a) {
+	return md.getBrand(a);
+}
+public List<MobileEntity> getPrice(int a, int b) {
+	return md.getPrice(a,b);
+}
+public List<MobileEntity> getMax2() {
+	return md.getMax2();
+}
+public List<MobileEntity> getALLJPQL() {
+	return md.getALLJPQL();
+}
+public List<MobileEntity> getByBrandJ(String a) {
+	return md.getByBrandJ(a);
+}
+public List<MobileEntity> getByPriceJpql(int a, int b) {
+	return md.getByPriceJpql(a,b);
+}
+public MobileEntity getMaxByPriceJpql() {
+	return md.getMaxByPriceJpql();
+}
+public List<MobileEntity> getpriceJpql(Integer a, Integer b) {
+	return md.getpriceJpql(a,b);
+}
+
+public List<MobileEntity> getExcept(String a) throws NameNotFoundException {
+	List<MobileEntity> x=md.getExcept(a);
+	if(x.isEmpty()) {
+		throw new NameNotFoundException("Name Not Found");
+	}
+	else {
+	return md.getExcept(a);
+	}
+}
+public List<MobileEntity> getExceptP(int a) throws PriceNotFoundException, NumberFormatException {
+	List<MobileEntity> x=md.getExceptP(a);
+	if(x.isEmpty()) {
+		throw new PriceNotFoundException("Price Not Found");
+	}
+	else if(x.orElseThrow()) {
+		throw new PriceNumberFormatException("Invalid Value");
+	}
+	else {
+	return md.getExceptP(a);
+	}
+	
+	}
+}
+	
+}

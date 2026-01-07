@@ -1,0 +1,2 @@
+   INFO 2025-11-28 12:09:19,848 [main] com.Log4.Log4Application  Application Started 
+   INFO 2025-11-28 12:09:20,455 [restartedMain] com.Log4.Log4Application  Application Started 

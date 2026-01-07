@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename resource &apos;Mobile/logFile.properties&apos; to &apos;log4j.properties&apos;" description="Rename resource &apos;logFile.properties&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="logFile.properties" name="log4j.properties" stamp="1764329869454" updateReferences="true"/>
+</session>

@@ -1,0 +1,171 @@
+package com.Mobile.Controller;
+
+
+import java.util.List;
+import java.util.Map;
+
+import org.apache.log4j.BasicConfigurator;
+import org.apache.log4j.Logger;
+import org.apache.log4j.PropertyConfigurator;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+import com.Mobile.Entity.MobileEntity;
+import com.Mobile.Service.MobileService;
+import com.Mobile.globalExceptionHandler.NameNotFoundException;
+import com.Mobile.globalExceptionHandler.PriceArithmeticException;
+import com.Mobile.globalExceptionHandler.PriceNotFoundException;
+
+@RestController
+@RequestMapping(value="/mob/api")
+public class MobileController {
+	public static Logger log=Logger.getLogger(MobileController.class);
+	@Autowired
+	MobileService ms;
+	@PostMapping(value="/postAll")
+	public String postAll(@RequestBody List<MobileEntity>a) {
+	return ms.postAll(a);		
+	}
+	@GetMapping(value="/getAll")
+	public List<MobileEntity> getAll() {
+		BasicConfigurator.configure();
+		log.info("Request Received");
+	return ms.getAll();		
+	}
+	@GetMapping(value="/getAll/{a}")
+	public MobileEntity getById(@PathVariable Integer a) {
+	return ms.getById(a);		
+	}
+	@GetMapping(value="/getAll1")
+	public MobileEntity getById1(@RequestParam Integer a) {
+	return ms.getById(a);		
+	}
+	@PutMapping(value="/update/{a}")
+	public String update(@RequestBody MobileEntity m,@PathVariable Integer a) {
+	return ms.update(m,a);		
+	}
+	@PutMapping(value="/updateBrand/{a}/{m}")
+	public String update(@RequestParam String m,@PathVariable Integer a) {
+	return ms.updateName(m,a);		
+	}
+	@PatchMapping(value="/patchBrand/{a}")	
+	public String patch(@RequestBody String m,@PathVariable Integer a) {
+	return ms.patchBrand(m,a);		
+	}
+	@DeleteMapping(value="/delete/{a}")
+	public String deleteId(@PathVariable Integer a) {
+	return ms.deleteId(a);	
+}
+	@DeleteMapping(value="/deleteV/{a}")
+	public String deleteObj(@PathVariable Integer a) {
+	return ms.deleteObj(a);	
+}
+	@DeleteMapping(value="/deleteall")
+	public String deleteall() {
+	return ms.deleteall();	
+}
+	@GetMapping(value="/getMax")
+	public Integer getMax() {
+		return ms.getMax();
+	}
+	@GetMapping(value="/getMaximum")
+	public MobileEntity getMaximum() {
+		return ms.getMaximum();
+	}
+	@GetMapping(value="/getMaximum2")
+	public MobileEntity getMaximum2() {
+		return ms.getMaximum2();
+	}
+	@GetMapping(value="/brandCount")
+	public Map<String,Long> brandCount() {
+		return ms.brandCount();
+	}
+	@GetMapping(value="/getAllinAsc")
+	public List<MobileEntity> getAllinAsc() {
+	return ms.getAllinAsc();		
+	}
+	@GetMapping(value="/getMinimum")
+	public MobileEntity getMinimum() {
+		return ms.getMinimum();
+	}
+	@GetMapping(value="/getMaxList2")
+	public List<MobileEntity> getMaxList2() {
+		return ms.getMaxList2();
+	}
+	@GetMapping(value="/getMaxi")
+	public Integer getMax1() {
+		return ms.getMax1();
+	}
+	@GetMapping(value="/getMaxiAll")
+	public List<MobileEntity> getMaxAll1() {
+		return ms.getMaxAll1();
+	}
+	@GetMapping(value="/getRealmi")
+	public List<MobileEntity> getRealmi() {
+		return ms.getRealmi();
+	}
+	@GetMapping(value="/getMid")
+	public List<MobileEntity> getMid() {
+		return ms.getMid();
+	}
+	@GetMapping(value="/getbrand/{a}")
+	public List<MobileEntity> getBrand(@PathVariable String a) {
+		return ms.getBrand(a);
+	}
+	@GetMapping(value="/getprice/{a}/{b}")
+	public List<MobileEntity> getPrice(@PathVariable Integer a,@PathVariable Integer b) {
+		return ms.getPrice(a,b);
+	}
+	@GetMapping(value="/getMax2")
+	public List<MobileEntity> getMax2() {
+		return ms.getMax2();
+	}
+	@GetMapping(value="/getAllvalue")
+	public List<MobileEntity> getALLJPQL() {
+		return ms.getALLJPQL();
+	}
+	@GetMapping(value="/getAllBrandJpql/{a}")
+	public List<MobileEntity> getByBrandJ(@PathVariable String a) {
+		return ms.getByBrandJ(a);
+	}
+	@GetMapping(value="/getByPriceJpql/{a}/{b}")
+	public List<MobileEntity> getByPriceJpql(@PathVariable int a,@PathVariable int b) {
+		return ms.getByPriceJpql(a,b);
+	}
+	@GetMapping(value="/getMaxByPriceJpql")
+	public MobileEntity getMaxByPriceJpql() {
+		return ms.getMaxByPriceJpql();
+	}
+	@GetMapping(value="/getpriceJpql/{a}/{b}")
+	public List<MobileEntity> getpriceJpql(@PathVariable Integer a,@PathVariable Integer b) {
+		return ms.getpriceJpql(a,b);
+}
+	@GetMapping(value="/get/{a}")
+	public List<MobileEntity> getExcept(@PathVariable String a) throws NameNotFoundException{
+		return ms.getExcept(a);
+	}
+	@GetMapping(value="/getPriceE/{a}")
+	public List<MobileEntity> getExcept(@PathVariable int a) throws PriceNotFoundException{
+		PropertyConfigurator.configure("log4j.properties");
+		log.info("Exception Controller");
+		return ms.getExceptP(a);
+	}
+	
+//	@GetMapping("/gt/{a}")
+//	public List<MobileEntity> getExc(@PathVariable String a) throws NumberFormatException, PriceNotFoundException
+//	{
+//		return ms.getExc(a);
+//	}
+	@GetMapping(value="/emiEligible/{a}")
+	public Integer priceCalc(@PathVariable Integer a) throws PriceArithmeticException {
+		return ms.priceCalc(a);
+	}
+}

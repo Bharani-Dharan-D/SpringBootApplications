@@ -1,0 +1,4 @@
+   INFO 2025-11-28 12:11:17,212 [main] com.Log4.Log4Application  Application Started 
+   INFO 2025-11-28 12:11:17,855 [restartedMain] com.Log4.Log4Application  Application Started 
+   INFO 2025-11-28 12:12:16,449 [restartedMain] com.Log4.Log4Application  Application Started 
+   INFO 2025-11-28 12:12:49,457 [http-nio-8070-exec-1] com.Log4.Controller.Log4Controller  Request Received 

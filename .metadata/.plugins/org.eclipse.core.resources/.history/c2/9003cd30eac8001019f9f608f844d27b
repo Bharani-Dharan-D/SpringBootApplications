@@ -1,0 +1,111 @@
+package com.StudentResults.Service;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.stream.Collectors;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.ParameterizedTypeReference;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
+
+import com.StudentResults.PojoMarkSheet;
+import com.StudentResults.PojoStudent;
+import com.StudentResults.Dao.ResultsDao;
+import com.StudentResults.Entity.Results;
+import com.StudentResults.Repository.ResultsRepository;
+
+@Service
+public class ResultsService {
+	
+	
+	@Autowired
+	RestTemplate rt;
+	@Autowired
+	ResultsRepository rr;
+	@Autowired
+	ResultsDao rd;
+	public String postAll() {
+		List<Results> f = new ArrayList<>();
+	
+		String url="http://localhost:8090/getAll";
+		ResponseEntity<List<PojoStudent>>x=rt.exchange(url,HttpMethod.GET,null, new ParameterizedTypeReference<List<PojoStudent>>() {});
+		List<PojoStudent>a=x.getBody();
+		String url1="http://localhost:8089/getAll";
+		ResponseEntity<List<PojoMarkSheet>>y=rt.exchange(url1,HttpMethod.GET,null, new ParameterizedTypeReference<List<PojoMarkSheet>>() {});
+		 List<PojoMarkSheet>b=y.getBody();
+		
+//		for(PojoStudent d:a) {
+//		for(PojoMarkSheet c:b) {	
+//			Results e = new Results();
+
+//				if(c.getRollNumber()==d.getRollNumber()) {
+//					e.setName(d.getName());
+//			e.setRollNumber(c.getRollNumber());
+//			e.setTotal(c.getSem2Total()+c.getSem1Total());					
+//			if(d.getAttendance()>90 && e.getTotal()<=95	)
+//				e.setTotal( (e.getTotal()+5));
+//			e.setPercentage(e.getTotal()/2);
+//			f.add(e);
+//	}
+//}
+			for(int i=0;i<b.size();i++) {
+				for(int j=0;j<a.size();j++) {
+					Results e = new Results();
+					if(b.get(i).getRollNumber()==a.get(j).getRollNumber()) {
+						e.setName(a.get(j).getName());
+				e.setRollNumber(b.get(i).getRollNumber());
+				e.setTotal(b.get(i).getSem2Total()+b.get(i).getSem1Total());					
+				if(a.get(j).getAttendance()>90 && e.getTotal()<=95	)
+					e.setTotal( (e.getTotal()+5));
+				e.setPercentage(e.getTotal()/2);
+				f.add(e);
+					
+				}
+			}
+			
+				}
+			
+			
+			
+		
+	
+		
+		return rd.postAll(f);
+	}
+	
+	public List<Results> getAll() {
+		return rd.getAll();
+	}
+	public Results gettop() {
+		List<Results> a=rd.getAll();
+		ArrayList b=new ArrayList<>();
+	Results c=a.stream().sorted(Comparator.comparing(Results::getTotal).reversed()).findFirst().get();
+		return c;
+	}
+	public List<Results> gettops() {
+		List<Results> a=rd.getAll();
+		ArrayList b=new ArrayList<>();
+	
+		List<Results> c=a.stream().sorted(Comparator.comparing(Results::getTotal).reversed()).limit(3).collect(Collectors.toList());
+
+		return c;
+	}
+	public List<Results> getmid() {
+		List<Results> a=rd.getAll();
+		List b=new ArrayList<>();
+	
+	List<Results> c=a.stream().filter(x->(x.getPercentage()>=70 && x.getPercentage()<=80)).collect(Collectors.toList());
+
+		return c;
+	}
+	public String update(Results b, Integer a) {
+		return rd.update(b,a);
+	}
+	public String delete(Integer a) {
+		return rd.delete(a);
+	}
+}

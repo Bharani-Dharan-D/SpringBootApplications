@@ -1,0 +1,2 @@
+spring.application.name=WebApp
+spring.profile.active=development
